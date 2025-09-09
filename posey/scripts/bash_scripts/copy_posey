@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# Directory where i saved the CSV files
+CSV_DIR=~/Afeez_assignment/posey/posey_csv
+
+# PostgreSQL connection details
+DB_NAME="posey"
+DB_USER="airflow"
+DB_HOST="localhost"
+DB_PORT="5432"
+
+# Create the database (ignore error if it already exists)
+psql -h $DB_HOST -p $DB_PORT -U $DB_USER -c "CREATE DATABASE $DB_NAME;" 2>/dev/null
+
+echo "Loading CSV files into database: $DB_NAME"
+
+# Explicit COPY commands for each table
+psql -h $DB_HOST -p $DB_PORT -U $DB_USER -d $DB_NAME -c "\copy accounts FROM '$CSV_DIR/accounts.csv' DELIMITER ',' CSV HEADER;"
+psql -h $DB_HOST -p $DB_PORT -U $DB_USER -d $DB_NAME -c "\copy orders FROM '$CSV_DIR/orders.csv' DELIMITER ',' CSV HEADER;"
+psql -h $DB_HOST -p $DB_PORT -U $DB_USER -d $DB_NAME -c "\copy region FROM '$CSV_DIR/region.csv' DELIMITER ',' CSV HEADER;"
+psql -h $DB_HOST -p $DB_PORT -U $DB_USER -d $DB_NAME -c "\copy sales_reps FROM '$CSV_DIR/sales_reps.csv' DELIMITER ',' CSV HEADER;"
+psql -h $DB_HOST -p $DB_PORT -U $DB_USER -d $DB_NAME -c "\copy web_events FROM '$CSV_DIR/web_events.csv' DELIMITER ',' CSV HEADER;"
+
+echo "All CSV files have been loaded successfully into database: $DB_NAME"

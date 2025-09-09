@@ -1,0 +1,2 @@
+0 0 * * * /home/afeez/Afeez_assignment/etl_finance.sh >> /home/afeez/Afeez_assignment/etl_finance.log 2>&1
+

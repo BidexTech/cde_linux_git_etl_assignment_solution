@@ -1,0 +1,15 @@
+Creating directories (if missing)...
+Directories created and  ready: raw, Transformed, Gold
+Extracting data CSV from https://www.stats.govt.nz/assets/Uploads/Annual-enterprise-survey/Annual-enterprise-survey-2023-financial-year-provisional/Download-data/annual-enterprise-survey-2023-financial-year-provisional.csv ...
+Download complete: raw/finance_data.csv
+Transforming data...
+Transformation complete, file saved to the folder: Transformed/2023_year_finance.csv
+Sample (first 5 rows):
+Year,Units,variable_code,Value
+2023,Dollars (millions),H01,930995
+2023,Dollars (millions),H04, grants and subsidies"
+2023,Dollars (millions),H05,Financial performance
+2023,Dollars (millions),H07,25010
+Copying transformed file to Gold folder...
+Load complete, file saved to the folder: Gold/2023_year_finance.csv
+ETL completed successfully.

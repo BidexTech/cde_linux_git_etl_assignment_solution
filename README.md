@@ -100,7 +100,7 @@ All CSV files have been loaded successfully into database: posey
 All SQL queries are stored inside Scripts/SQL/.
 Each query file includes detailed comments explaining the logic.
 
-- Notes
+- Notes:
 I face permission issues, then replace COPY (server-side) with \copy in psql (client-side).
 
 ## ETL Architecture
@@ -109,4 +109,10 @@ The following diagram shows the end-to-end ETL pipeline for the Parch & Posey da
 
 ![ETL Pipeline](./images/etl_pipline_posey.png)
 
+## Git Workflow Notes
+
+- Created repository `cde_linux_git_etl_assignment_solution`.
+- Added `.gitignore` to exclude CSV and JSON files.
+- Pushed code to `etl_pipline` branch instead of `master`.
+- Open a Pull Request from `etl_pipline` → `master`.
 
